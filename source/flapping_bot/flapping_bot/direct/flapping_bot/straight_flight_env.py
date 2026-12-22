@@ -3602,6 +3602,9 @@ class FlappingBotStraightFlightEnv(DirectRLEnv):
         delaurier_wrench: _DeLaurierWingWrenchResult | None = None
         if bool(self.cfg.enable_wing_aero):
             if self._control_aero_model is not None:
+                # Match twist and flap acceleration at the start of this physics interval.
+                if ideal_inverse_phase_step is not None:
+                    self._phase_acceleration_rad_s2 = ideal_inverse_phase_step.phase_acceleration_rad_s2
                 delaurier_wrench = self._compute_control_3d_wrench()
                 f_w_sum = delaurier_wrench.net_force_b_n
                 tau_w_sum = delaurier_wrench.net_moment_b_about_base_com_nm
