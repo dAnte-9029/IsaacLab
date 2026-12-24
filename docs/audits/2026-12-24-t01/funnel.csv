@@ -1,0 +1,11 @@
+来源,分区,时域,类型,全部候选,去重,命令有效,观测可靠,同工况,主配对,严配对,正,负,说明
+Work_E2,dev,0.5s,全体,NA,5945,NA,NA,NA,NA,NA,NA,NA,历史81架13日
+Work_E2,review,0.5s,全体,NA,893,NA,NA,NA,NA,NA,NA,NA,历史12架2日
+Work_E2,dev,0.5s,差动占优,NA,850,NA,NA,NA,NA,NA,NA,NA,仅既有类别
+Work_E2,review,0.5s,差动占优,NA,165,NA,NA,NA,NA,NA,NA,NA,仅既有类别
+Work_E2,dev,0.5s,小变化,NA,687,NA,NA,NA,NA,NA,NA,NA,仅既有类别
+Work_E2,review,0.5s,小变化,NA,82,NA,NA,NA,NA,NA,NA,NA,仅既有类别
+T01,dev,各自独立,电机/共同/差动/方向,NA,NA,NA,NA,NA,NA,NA,NA,NA,未核原生支持
+T01,dev,各自独立,电机共同及差动方向的++/+-/-+/--,NA,NA,NA,NA,NA,NA,NA,NA,NA,无两分量序列
+T01,dev,各自独立,单左/单右/小变化/混合/反转,NA,NA,NA,NA,NA,NA,NA,NA,NA,无命令带
+T01,review,各自独立,全部,NA,NA,NA,NA,NA,NA,NA,NA,NA,未核身份且未开放响应

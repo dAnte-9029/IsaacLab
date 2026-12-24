@@ -1,0 +1,13 @@
+来源,单位或范围,时标或保持,历史软件依据,所需核查,目标
+actuator_motors.control[0],0至1,发布后ZOH,MAIN3功能101,实际分配及PWM电压负载转速饱和,目标Hz
+actuator_servos.control[0],归一化,发布后ZOH,MAIN1功能201,左反向偏置中立两侧行程连杆迟滞限速,左尾绕FLU+y的rad
+actuator_servos.control[1],归一化,发布后ZOH,MAIN2功能202,右反向偏置中立两侧行程连杆迟滞限速,右尾绕FLU+y的rad
+actuator_servos.control[2],归一化,发布后ZOH,MAIN5功能203,反向偏置中立连杆限速及偏航符号,方向绕FLU+z的rad
+vehicle_local_position,米及米每秒,发布决策采样评分,NED位置及估计速度,杆臂和重置及融合源,h=-z与-vz及-z_deriv
+vehicle_attitude,四元数,可用历史与原生评分,C0按xyzw传SciPy,板旋转与补偿及姿态重置,FRD到NED
+vehicle_angular_velocity,rad/s,可用历史与原生评分,体轴,采样发布滤波与带宽,FRD的pqr
+airspeed_validated,m/s,发布时检查年龄,C0源1至3且正值不超过200ms,双探头原始值与选源切换新鲜度,标量TAS
+encoder,计数,下一源时间为上一条保守上界,4096和FLAP_RATIO约7.90909待验,方向展开回绕复位与RPM来源,相对圈数
+Hall,事件与脉冲计数,源时间分拍,C0相邻加一且0.18至0.45秒,漏拍和上/下扑标记及发布时延,完整拍
+wing_phase,rad,回填时间不可作发布,历史相位估计,因果可用上界及物理零位,圆周与展开误差
+GNSS,位置与速度,原生采样,无独立汇总,与EKF共用观测及天线杆臂,仅交叉检查
