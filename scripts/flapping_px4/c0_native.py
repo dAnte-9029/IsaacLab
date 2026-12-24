@@ -55,7 +55,7 @@ def arrays(**kw):
 
 
 class Native:
-    def __init__(self, out):
+    def __init__(self, out, *, reference=None, num_envs=17):
         from flapping_bot.direct.flapping_bot.straight_flight_env import (
             FlappingBotStraightFlightEnv,
             FlappingBotStraightFlightDeLaurierMeasuredPureRLEnvCfg,
@@ -66,7 +66,7 @@ class Native:
         self.out = out
         cfg = FlappingBotStraightFlightDeLaurierMeasuredPureRLEnvCfg()
         cfg.seed = 29
-        cfg.scene.num_envs = 17
+        cfg.scene.num_envs = num_envs
         cfg.scene.env_spacing = 30.0
         cfg.sim.device = "cpu"
         cfg.randomize_straight_line_heading = cfg.randomize_flap_phase_at_reset = False
@@ -103,11 +103,11 @@ class Native:
         self.freq = dict(minimum_frequency_hz=cfg.min_flap_hz, maximum_frequency_hz=cfg.max_flap_hz)
         j = [e._IDX_RUDDER, e._IDX_LEFT_TAIL, e._IDX_RIGHT_TAIL]
         self.tail = dict(lower_limit_rad=e._joint_lower_limits[j], upper_limit_rad=e._joint_upper_limits[j])
-        self.x = frozen()
+        self.x = frozen() if reference is None else reference["best"]
         self.base = torch.tensor(
             [self.x[2], *np.deg2rad(np.array(self.x)[[3, 5, 4]])], dtype=torch.float32
         ).repeat(self.n, 1)
-        protocol = json.loads((OLD / "protocol.json").read_text())
+        protocol = json.loads((OLD / "protocol.json").read_text()) if reference is None else reference["old"]
         assert self.dt == protocol["dt"] and cfg.decimation == 8 and cfg.use_pure_rl_curriculum1_reward
         assert e._pure_rl_spatial_stage is None and e._pure_rl_longitudinal_stage is None
         meta = dict(
