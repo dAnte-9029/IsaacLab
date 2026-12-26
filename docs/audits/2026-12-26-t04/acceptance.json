@@ -1,0 +1,23 @@
+{
+  "casesA1": 9,
+  "shootPass": 14,
+  "shootTotal": 16,
+  "variantPass": 20,
+  "trajectories": 104,
+  "counts_all_context_hall": {
+    "diff": [
+      905,
+      905,
+      308
+    ],
+    "motor": [
+      394,
+      393,
+      125
+    ]
+  },
+  "force_couple_error": [
+    1.430511474609375e-06,
+    1.4901161193847656e-07
+  ]
+}

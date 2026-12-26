@@ -1,0 +1,7 @@
+label,level,total,both,n,flights,days,positive
+diff,day,13,13,905,81,13,477
+diff,state,304,102,479,78,13,224
+diff,joint,722,39,96,43,11,51
+motor,day,13,12,391,78,12,220
+motor,state,208,29,98,48,10,52
+motor,joint,356,7,15,13,5,7
