@@ -1,0 +1,5 @@
+speed,stage,n,flights,days,motor+,motor-,common+,common-,diff+,diff-,rudder+,rudder-,small,mixed,left_only,right_only,motor_reverse,common_reverse,diff_reverse,rudder_reverse,mc++,mc+-,mc-+,mc--,dr++,dr+-,dr-+,dr--
+8.7,speed,1406,80,13,0,0,0,1,103,97,3,0,156,1011,7,11,0,0,8,1,0,0,0,0,3,9,7,0
+8.7,both,258,70,12,0,0,0,0,19,20,1,0,33,178,2,1,0,0,3,1,0,0,0,0,0,2,0,0
+9.25,speed,1234,78,12,0,0,0,0,96,92,1,1,179,844,3,5,0,0,6,0,0,0,0,0,0,8,5,0
+9.25,both,261,68,12,0,0,0,0,20,16,0,1,48,173,0,1,0,0,2,0,0,0,0,0,0,1,1,0

@@ -1,0 +1,14 @@
+family,failure,n
+2000,first_mode_us,68
+2000,first_quality_us,72
+2000,ok,2552
+3000,first_mode_us,71
+3000,first_quality_us,79
+3000,ok,1836
+4000,first_mode_us,78
+4000,first_quality_us,73
+4000,ok,1433
+5000,first_mode_us,75
+5000,first_quality_us,83
+5000,mode_status,1
+5000,ok,1142
