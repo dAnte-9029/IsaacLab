@@ -1,0 +1,9 @@
+job,slot,case,states,intervals,decisions,rawMismatch,requestMismatch,decodeHz,decodeRad,G_actual,exit,finite,initial
+8.7-final,0,left,9601,9600,1200,0,0,2.3841858e-07,1.4901161e-08,True,0,True,True
+8.7-final,1,right,9601,9600,1200,0,0,2.3841858e-07,1.4901161e-08,True,0,True,True
+8.7-ramp,0,ramp,9601,9600,1200,0,0,2.3841858e-07,7.450581e-09,True,0,True,True
+8.7-base,0,base,14401,14400,1800,0,0,2.3841858e-07,7.450581e-09,True,0,True,True
+9.25-final,0,left,9601,9600,1200,0,0,2.3841858e-07,1.4901161e-08,True,0,True,True
+9.25-final,1,right,9601,9600,1200,0,0,2.3841858e-07,1.4901161e-08,True,0,True,True
+9.25-ramp,0,ramp,9601,9600,1200,0,0,2.3841858e-07,7.450581e-09,True,0,True,True
+9.25-base,0,base,14401,14400,1800,0,0,2.3841858e-07,7.450581e-09,True,0,True,True
