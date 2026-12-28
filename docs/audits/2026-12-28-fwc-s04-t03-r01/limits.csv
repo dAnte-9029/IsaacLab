@@ -1,0 +1,13 @@
+slot,branch,end,clipped,governor,bank,fSat,sSat
+9.25-left,SPCnative,20,0,0,0.1888888889,0,0
+9.25-right,SPCnative,20,0,0,0.19,0,0
+9.25-base,SPCnative,20,0,0,0,0,0
+9.25-base,SPCnative,30,0,0,0,0,0
+9.25-ramp,SPCnative,20,0,0,0,0,0
+8.7-left,SPCnative,20,0,0,0.1677777778,0,0
+8.7-right,SPCnative,20,0,0,0.1688888889,0,0
+8.7-base,SPCnative,20,0,0,0,0,0
+8.7-base,SPCnative,30,0,0,0,0,0
+8.7-ramp,SPCnative,20,0,0,0,0,0
+9.25-left,J,20,0,0,0.1922222222,0,0
+9.25-right,J,20,0,0,0.1933333333,0,0
