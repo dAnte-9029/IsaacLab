@@ -1,0 +1,15 @@
+字段,来源,阶段与精度,单位,坐标及参考点,处理
+body ids mass inertia com origins,plant.json 与 c0_native.Native 初始化 get_masses/get_inertias/get_coms,运行时第0槽刚体属性及各槽原点 浮点来自单精度,kg kg·m² m 四元数,链接轴表达的质心惯量及局部质心姿态xyzw,六槽同模型 验证主轴化与bquat
+gravity,plant.json,配置,m/s²,世界Z为−9.81,按质量加入一次
+t phase frequency,c0_native.state,417状态 t双精度 其余单精度,s rad Hz,age及机械相位,全槽同钟
+bpos bvel bomega,c1a_native.Plant.state full,417状态 单精度,m m/s rad/s,世界六体质心位置速度及世界角速,位置减场景平移
+bframe bquat,同上及articulation_data.body_com_quat_b,417状态 单精度,wxyz,链接及质心主轴到世界,前者旋转惯量 后者复核
+system_com momentum,c0_native.state,417状态 双精度合成,m kg·m/s,去场景平移的G及世界P,仅交叉核对
+position velocity quat omega,c0_native.state,417状态 单精度,m m/s wxyz rad/s,根链接原点位置 根质心世界速度 链接到世界 根体系角速,复核release
+joint joint_velocity history wind,c0_native.state,417状态 单精度,rad rad/s 归一值 m/s,关节顺序双翼方向舵左右升降舵及控制历史 世界风,配对及无风核对
+link link_com link_quat,c0_native.capture及loads,416步推进前 单精度,N N·m m wxyz,根左翼右翼局部链接轴 各自质心矩 另存世界质心和链接姿态,反应包装后含支撑 不含重力
+parts,c0_native.loads,同上,N N·m,根轴关于根质心,左右翼 尾翼独立缓存 根余项含支撑
+total,straight_flight_env._apply_action调试缓存及c0_native.loads,同上,N N·m,根轴关于根质心,气动合量 不含支撑和重力
+Fx Fz My,branches.csv 与 t04_model.reaction,逐步常值转单精度,N N N·m,世界前上力等效在G 纯偶沿根负Y,根质心施力另加转移矩
+contact_force flags clipped limited,c0_native._interval及loads,接触与flags步后 其余步前 单精度或布尔,N 或标志,世界接触力及状态标志,均零
+未存,物理求解器及尾翼和翼面模型,缺项,按通道,逐约束冲量 各尾面局部来流和分面载荷 完整截面力与纯偶及受载形状,不逆推
