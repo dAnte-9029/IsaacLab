@@ -17,7 +17,7 @@ Coordinate convention: body frame is right-handed (x forward, y left, z up).
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 import math
 from typing import Sequence
 
@@ -644,3 +644,21 @@ class TailAeroModel:
             total_torque = total_torque + result.moment_b_about_com
 
         return total_force, total_torque
+
+
+def select_tail_model(model: TailAeroModel, *, version: str, deflection_source: str) -> TailAeroModel:
+    """Opt in to 552 positive hinge rotations in FLU, leaving the baseline intact."""
+    if version != "G" or deflection_source != "actual_joint_position":
+        raise ValueError("G requires actual joint positions")
+    cfg = model.cfg
+    candidate = TailAeroModel(
+        replace(
+            cfg,
+            left_elevon=replace(cfg.left_elevon, deflection_sign=1.0),
+            right_elevon=replace(cfg.right_elevon, deflection_sign=1.0),
+            rudder=replace(cfg.rudder, deflection_sign=1.0),
+        ),
+        model.device,
+    )
+    candidate.version = version
+    return candidate
