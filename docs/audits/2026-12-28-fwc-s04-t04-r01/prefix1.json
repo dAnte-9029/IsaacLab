@@ -1,0 +1,35 @@
+{
+  "size": 1,
+  "cold": 5.576767618,
+  "reset": 0.008805178105831146,
+  "load": [
+    0.98876953125,
+    2.75341796875,
+    4.54638671875
+  ],
+  "force": [
+    true,
+    true
+  ],
+  "archive": [
+    {
+      "fields": 33,
+      "first": null,
+      "nonzero": {}
+    }
+  ],
+  "repeat": [
+    {
+      "fields": 33,
+      "first": null,
+      "nonzero": {}
+    }
+  ],
+  "repeat_archive": [
+    {
+      "fields": 33,
+      "first": null,
+      "nonzero": {}
+    }
+  ]
+}
