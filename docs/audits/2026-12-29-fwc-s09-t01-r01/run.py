@@ -21,7 +21,10 @@ def main():
     raw = {r.Index:scores(models[r.Index],r,cs[r.Index],loc,sup[r.Index])
            for r in w[z.S].itertuples()}
     from summarize import write
-    write(out,z,*tables(z,raw))
+    from identities9 import verify
+    results = tables(z,raw)
+    verify(out,models,sup,cs,z,results[-1])
+    write(out,z,*results)
 
 
 if __name__=='__main__':

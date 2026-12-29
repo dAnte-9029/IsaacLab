@@ -41,6 +41,18 @@ def check():
     # Nonclosing sawtooth: no artificial ramp at wrap.
     m = Model(4*grid+.17,t[:129],t[:129]*64,t[:129]*64,0.,0,0,0,0,None)
     assert abs(split(m,t,a)['H']-.5)<1e-12
+    from statistics9 import pair
+    from register import pd
+    from evaluate import thin_slope
+    from types import SimpleNamespace
+    hist = SimpleNamespace(args=(w[1:],3*w[1:],w[::2],xx[::2]))
+    for p in [0,1]:
+        assert abs(thin_slope(hist,p)-3)<1e-12
+    frame = pd.DataFrame(dict(day=list("aaabbbccdd"),key=[0,0,1,2,3,3,4,5,6,7]))
+    result,_,drop = pair(frame,"S","D","C","L",[1,1,3,1,1,1,1,1,1,1],np.zeros(10))
+    assert result[0]["gain"]==1.25 and result[1]["stable"]==1
+    assert sum(d["dropDay"] for d in drop)==8
+    assert abs(paired(m,t,a,(grid,m.v))["C"])<1e-12
     print('synthetic checks OK, sine interpolation max',err)
 
 

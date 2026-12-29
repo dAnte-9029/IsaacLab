@@ -24,6 +24,20 @@ def scenario(loc,i):
             yield wind+str(rud),dict(NM=nm,**branches)
 
 
+def thin_slope(m,p):
+    w,q,e,x = m.args
+    a,b = max(w[0],e[0]),min(w[-1],e[-1])
+    lo,hi = ip([a,b],e,x)
+    span = min(1,hi-lo-1)
+    # Keep original brackets of both paired endpoints before decimation.
+    ends = ip([hi-span-1,hi-1,hi-span,hi],x,e)
+    def keep(t):
+        j = t.searchsorted(ends)
+        return np.unique(np.r_[thin(t,p),j,j-1].clip(0,len(t)-1))
+    i,j = keep(w),keep(e)
+    return trend(w[i],q[i],e[j],x[j],span)[0]
+
+
 def scores(m,r,c,loc,review):
     t,e,x,a,b,B = review
     y,pub = record(c,r)
@@ -84,8 +98,7 @@ def scores(m,r,c,loc,review):
     span = min(1,ip(min(et[-1],w[-1]),et,xx)-ip(max(et[0],w[0]),et,xx)-1)
     info['rawPair'] = span
     for p in [0,1]:
-        i,j = thin(w,p),thin(et,p)
-        bt = trend(w[i],q[i],et[j],xx[j],span)[0]
+        bt = thin_slope(m,p)
         info['db'+str(p)] = bt-m.b
         dd = d['Dthin'+str(p)]
         info['thinGain'+str(p)] = abs(dd['obs'])-abs(dd['obs']-bt*dd['dt'])

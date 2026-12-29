@@ -78,7 +78,7 @@ def tables(z,raw):
             if f.pointC.notna().all():
                 emit(f,tag,name+'point','C','L',f.pointC,f.pointL)
     for k in ['0','1']:
-        emit(info,'S','bothThin'+k,'C','L',abs(info.obs*0)+abs(ph[ph.name=='Dthin'+k].obs.values),
+        emit(info,'S','bothThin'+k,'C','L',abs(ph[ph.name=='Dthin'+k].obs.values),
              abs(ph[ph.name=='Dthin'+k].obs.values)-info['thinGain'+k].values)
     common = measures[measures.case=='shared']
     for metric in ['J','J480','B','Q','star','late','change','raw','inc','jump']:
