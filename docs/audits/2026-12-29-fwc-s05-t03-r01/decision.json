@@ -1,0 +1,37 @@
+{
+  "tests": [
+    {
+      "dense": 0,
+      "heading": true,
+      "guards": {
+        "roll": true,
+        "pitch": true,
+        "course": true,
+        "parallel": true,
+        "right": true,
+        "climb": true,
+        "p": true,
+        "q": true,
+        "r": true
+      },
+      "longitudinal": true
+    },
+    {
+      "dense": 1,
+      "heading": true,
+      "guards": {
+        "roll": true,
+        "pitch": true,
+        "course": true,
+        "parallel": true,
+        "right": true,
+        "climb": true,
+        "p": true,
+        "q": true,
+        "r": true
+      },
+      "longitudinal": true
+    }
+  ],
+  "transfer": true
+}
